@@ -35,7 +35,7 @@ const EmployeeManagement: React.FC = () => {
 
   const fetchEmployees = async () => {
     try {
-      const response = await axios.get('http://127.0.0.1:3001/api/employees');
+      const response = await axios.get('http://127.0.0.1:3002/api/employees');
       setEmployees(response.data);
     } catch (error) {
       console.error('Error fetching employees', error);
@@ -46,7 +46,7 @@ const EmployeeManagement: React.FC = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://127.0.0.1:3001/api/employees', form);
+      await axios.post('http://127.0.0.1:3002/api/employees', form);
       setForm({ name: '', position: '', salary: '', hire_date: '', native_place: '', department: '', email: '' });
       fetchEmployees();
     } catch (error) {
@@ -56,7 +56,7 @@ const EmployeeManagement: React.FC = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://127.0.0.1:3001/api/employees/${id}`);
+      await axios.delete(`http://127.0.0.1:3002/api/employees/${id}`);
       fetchEmployees();
     } catch (error) {
       console.error('Error deleting employee', error);

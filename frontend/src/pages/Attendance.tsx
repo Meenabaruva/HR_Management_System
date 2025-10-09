@@ -38,7 +38,7 @@ const Attendance: React.FC = () => {
 
   const fetchAttendance = async () => {
     try {
-      const response = await axios.get('http://127.0.0.1:3001/api/attendance');
+      const response = await axios.get('http://127.0.0.1:3002/api/attendance');
       setAttendance(response.data);
     } catch (error) {
       console.error('Error fetching attendance', error);
@@ -48,7 +48,7 @@ const Attendance: React.FC = () => {
 
   const fetchEmployees = async () => {
     try {
-      const response = await axios.get('http://127.0.0.1:3001/api/employees');
+      const response = await axios.get('http://127.0.0.1:3002/api/employees');
       setEmployees(response.data);
     } catch (error) {
       console.error('Error fetching employees', error);
@@ -59,7 +59,7 @@ const Attendance: React.FC = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://127.0.0.1:3001/api/attendance', form);
+      await axios.post('http://127.0.0.1:3002/api/attendance', form);
       setForm({ employeeId: '', date: '', status: 'present' });
       fetchAttendance();
     } catch (error) {
