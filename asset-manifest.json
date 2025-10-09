@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/HR_Management_System/static/css/main.a95f13cf.css",
-    "main.js": "/HR_Management_System/static/js/main.08534143.js",
+    "main.js": "/HR_Management_System/static/js/main.a826bb1e.js",
     "index.html": "/HR_Management_System/index.html",
     "main.a95f13cf.css.map": "/HR_Management_System/static/css/main.a95f13cf.css.map",
-    "main.08534143.js.map": "/HR_Management_System/static/js/main.08534143.js.map"
+    "main.a826bb1e.js.map": "/HR_Management_System/static/js/main.a826bb1e.js.map"
   },
   "entrypoints": [
     "static/css/main.a95f13cf.css",
-    "static/js/main.08534143.js"
+    "static/js/main.a826bb1e.js"
   ]
 }
