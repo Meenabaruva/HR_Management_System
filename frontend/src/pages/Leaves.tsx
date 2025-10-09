@@ -2,10 +2,38 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 
-const Leaves = () => {
-  const [leaves, setLeaves] = useState([]);
-  const [employees, setEmployees] = useState([]);
-  const [form, setForm] = useState({ employeeId: '', startDate: '', endDate: '', reason: '', status: 'Pending' });
+interface Employee {
+  id: number;
+  name: string;
+  position: string;
+  salary: number;
+  hire_date: string;
+  native_place: string;
+  department: string;
+  email: string;
+}
+
+interface LeaveRecord {
+  id: number;
+  employee_id: number;
+  start_date: string;
+  end_date: string;
+  reason: string;
+  status: string;
+}
+
+interface FormData {
+  employeeId: string;
+  startDate: string;
+  endDate: string;
+  reason: string;
+  status: string;
+}
+
+const Leaves: React.FC = () => {
+  const [leaves, setLeaves] = useState<LeaveRecord[]>([]);
+  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [form, setForm] = useState<FormData>({ employeeId: '', startDate: '', endDate: '', reason: '', status: 'Pending' });
 
   useEffect(() => {
     fetchLeaves();
@@ -46,6 +74,7 @@ const Leaves = () => {
   return (
     <div className="container mt-5">
       <div className="text-center mb-4">
+        {/* @ts-ignore */}
         <Link to="/" className="btn btn-secondary">🏠 Go to Dashboard</Link>
       </div>
       <h1 className="text-center mb-4">Leave Management</h1>

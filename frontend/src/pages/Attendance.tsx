@@ -2,10 +2,34 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 
-const Attendance = () => {
-  const [attendance, setAttendance] = useState([]);
-  const [employees, setEmployees] = useState([]);
-  const [form, setForm] = useState({ employeeId: '', date: '', status: 'present' });
+interface Employee {
+  id: number;
+  name: string;
+  position: string;
+  salary: number;
+  hire_date: string;
+  native_place: string;
+  department: string;
+  email: string;
+}
+
+interface AttendanceRecord {
+  id: number;
+  employee_id: number;
+  date: string;
+  status: string;
+}
+
+interface FormData {
+  employeeId: string;
+  date: string;
+  status: string;
+}
+
+const Attendance: React.FC = () => {
+  const [attendance, setAttendance] = useState<AttendanceRecord[]>([]);
+  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [form, setForm] = useState<FormData>({ employeeId: '', date: '', status: 'present' });
 
   useEffect(() => {
     fetchAttendance();
@@ -46,6 +70,7 @@ const Attendance = () => {
   return (
     <div className="container mt-5">
       <div className="text-center mb-4">
+        {/* @ts-ignore */}
         <Link to="/" className="btn btn-secondary">🏠 Go to Dashboard</Link>
       </div>
       <h1 className="text-center mb-4">Attendance Management</h1>

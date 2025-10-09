@@ -2,10 +2,36 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 
-const Performance = () => {
-  const [reviews, setReviews] = useState([]);
-  const [employees, setEmployees] = useState([]);
-  const [form, setForm] = useState({ employeeId: '', rating: 1, comments: '', reviewDate: '' });
+interface Employee {
+  id: number;
+  name: string;
+  position: string;
+  salary: number;
+  hire_date: string;
+  native_place: string;
+  department: string;
+  email: string;
+}
+
+interface PerformanceReview {
+  id: number;
+  employee_id: number;
+  rating: number;
+  comments: string;
+  review_date: string;
+}
+
+interface FormData {
+  employeeId: string;
+  rating: number;
+  comments: string;
+  reviewDate: string;
+}
+
+const Performance: React.FC = () => {
+  const [reviews, setReviews] = useState<PerformanceReview[]>([]);
+  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [form, setForm] = useState<FormData>({ employeeId: '', rating: 1, comments: '', reviewDate: '' });
 
   useEffect(() => {
     fetchReviews();
@@ -32,7 +58,7 @@ const Performance = () => {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       await axios.post('http://127.0.0.1:3001/api/performance', form);
@@ -46,6 +72,7 @@ const Performance = () => {
   return (
     <div className="container mt-5">
       <div className="text-center mb-4">
+        {/* @ts-ignore */}
         <Link to="/" className="btn btn-secondary">🏠 Go to Dashboard</Link>
       </div>
       <h1 className="text-center mb-4">Performance Reviews</h1>

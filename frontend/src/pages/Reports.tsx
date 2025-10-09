@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 
-const Reports = () => {
-  const [reportData, setReportData] = useState([]);
-  const [reportType, setReportType] = useState('');
+const Reports: React.FC = () => {
+  const [reportData, setReportData] = useState<any[]>([]);
+  const [reportType, setReportType] = useState<string>('');
 
-  const fetchReport = async (type) => {
+  const fetchReport = async (type: string) => {
     try {
       const response = await axios.get(`http://127.0.0.1:3001/api/reports/${type}`);
       setReportData(response.data);
@@ -21,6 +21,7 @@ const Reports = () => {
   return (
     <div className="container mt-5">
       <div className="text-center mb-4">
+        {/* @ts-ignore */}
         <Link to="/" className="btn btn-secondary">🏠 Go to Dashboard</Link>
       </div>
       <h1 className="text-center mb-4">Reports & Analytics</h1>
