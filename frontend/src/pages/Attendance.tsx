@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
 
 interface Employee {
   id: number;
@@ -36,35 +35,43 @@ const Attendance: React.FC = () => {
     fetchEmployees();
   }, []);
 
-  const fetchAttendance = async () => {
-    try {
-      const response = await axios.get('http://127.0.0.1:3002/api/attendance');
-      setAttendance(response.data);
-    } catch (error) {
-      console.error('Error fetching attendance', error);
-      alert('Backend not running. Please start the backend server.');
+  const fetchAttendance = () => {
+    const stored = localStorage.getItem('attendance');
+    if (stored) {
+      setAttendance(JSON.parse(stored));
+    } else {
+      const defaults = [
+        { id: 1, employee_id: 1, date: '2023-10-01', status: 'present' },
+        { id: 2, employee_id: 2, date: '2023-10-01', status: 'absent' },
+        { id: 3, employee_id: 1, date: '2023-10-02', status: 'present' },
+        { id: 4, employee_id: 2, date: '2023-10-02', status: 'late' },
+      ];
+      setAttendance(defaults);
+      localStorage.setItem('attendance', JSON.stringify(defaults));
     }
   };
 
-  const fetchEmployees = async () => {
-    try {
-      const response = await axios.get('http://127.0.0.1:3002/api/employees');
-      setEmployees(response.data);
-    } catch (error) {
-      console.error('Error fetching employees', error);
-      alert('Backend not running. Please start the backend server.');
+  const fetchEmployees = () => {
+    const stored = localStorage.getItem('employees');
+    if (stored) {
+      setEmployees(JSON.parse(stored));
+    } else {
+      const defaults = [
+        { id: 1, name: 'John Doe', position: 'Manager', salary: 50000, hire_date: '2020-01-01', native_place: 'City A', department: 'HR', email: 'john@example.com' },
+        { id: 2, name: 'Jane Smith', position: 'Developer', salary: 60000, hire_date: '2019-05-15', native_place: 'City B', department: 'IT', email: 'jane@example.com' }
+      ];
+      setEmployees(defaults);
+      localStorage.setItem('employees', JSON.stringify(defaults));
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    try {
-      await axios.post('http://127.0.0.1:3002/api/attendance', form);
-      setForm({ employeeId: '', date: '', status: 'present' });
-      fetchAttendance();
-    } catch (error) {
-      console.error('Error adding attendance', error);
-    }
+    const newAttendance = { id: Date.now(), employee_id: parseInt(form.employeeId), date: form.date, status: form.status };
+    const updated = [...attendance, newAttendance];
+    setAttendance(updated);
+    localStorage.setItem('attendance', JSON.stringify(updated));
+    setForm({ employeeId: '', date: '', status: 'present' });
   };
 
   return (

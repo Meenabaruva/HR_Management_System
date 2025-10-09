@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
 
 interface Employee {
   id: number;
@@ -38,35 +37,41 @@ const Performance: React.FC = () => {
     fetchEmployees();
   }, []);
 
-  const fetchReviews = async () => {
-    try {
-      const response = await axios.get('http://127.0.0.1:3002/api/performance');
-      setReviews(response.data);
-    } catch (error) {
-      console.error('Error fetching performance reviews', error);
-      alert('Backend not running. Please start the backend server.');
+  const fetchReviews = () => {
+    const stored = localStorage.getItem('performance');
+    if (stored) {
+      setReviews(JSON.parse(stored));
+    } else {
+      const defaults = [
+        { id: 1, employee_id: 1, rating: 4, comments: 'Good performance', review_date: '2023-10-01' },
+        { id: 2, employee_id: 2, rating: 5, comments: 'Excellent work', review_date: '2023-10-01' },
+      ];
+      setReviews(defaults);
+      localStorage.setItem('performance', JSON.stringify(defaults));
     }
   };
 
-  const fetchEmployees = async () => {
-    try {
-      const response = await axios.get('http://127.0.0.1:3002/api/employees');
-      setEmployees(response.data);
-    } catch (error) {
-      console.error('Error fetching employees', error);
-      alert('Backend not running. Please start the backend server.');
+  const fetchEmployees = () => {
+    const stored = localStorage.getItem('employees');
+    if (stored) {
+      setEmployees(JSON.parse(stored));
+    } else {
+      const defaults = [
+        { id: 1, name: 'John Doe', position: 'Manager', salary: 50000, hire_date: '2020-01-01', native_place: 'City A', department: 'HR', email: 'john@example.com' },
+        { id: 2, name: 'Jane Smith', position: 'Developer', salary: 60000, hire_date: '2019-05-15', native_place: 'City B', department: 'IT', email: 'jane@example.com' }
+      ];
+      setEmployees(defaults);
+      localStorage.setItem('employees', JSON.stringify(defaults));
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    try {
-      await axios.post('http://127.0.0.1:3002/api/performance', form);
-      setForm({ employeeId: '', rating: 1, comments: '', reviewDate: '' });
-      fetchReviews();
-    } catch (error) {
-      console.error('Error adding performance review', error);
-    }
+    const newReview = { id: Date.now(), employee_id: parseInt(form.employeeId), rating: form.rating, comments: form.comments, review_date: form.reviewDate };
+    const updated = [...reviews, newReview];
+    setReviews(updated);
+    localStorage.setItem('performance', JSON.stringify(updated));
+    setForm({ employeeId: '', rating: 1, comments: '', reviewDate: '' });
   };
 
   return (

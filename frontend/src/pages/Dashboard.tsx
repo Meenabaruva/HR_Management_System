@@ -15,10 +15,10 @@ const Dashboard: React.FC = () => {
   useEffect(() => {
     const fetchCounts = async () => {
       try {
-        const empRes = await axios.get('https://hr-management-system-1-824o.onrender.com/api/employees');
-        const attRes = await axios.get('https://hr-management-system-1-824o.onrender.com/api/attendance');
-        const leaveRes = await axios.get('https://hr-management-system-1-824o.onrender.com/api/leaves');
-        const perfRes = await axios.get('https://hr-management-system-1-824o.onrender.com/api/performance');
+        const empRes = await axios.get('https://hr-management-system-3-ne4x.onrender.com/api/employees');
+        const attRes = await axios.get('https://hr-management-system-3-ne4x.onrender.com/api/attendance');
+        const leaveRes = await axios.get('https://hr-management-system-3-ne4x.onrender.com/api/leaves');
+        const perfRes = await axios.get('https://hr-management-system-3-ne4x.onrender.com/api/performance');
         setCounts({
           employees: empRes.data.length,
           attendance: attRes.data.length,
@@ -28,9 +28,11 @@ const Dashboard: React.FC = () => {
       } catch (error) {
         console.error('Error fetching counts', error);
         // Load counts from localStorage for demo
-        const storedEmployees = localStorage.getItem('employees');
-        const employeeCount = storedEmployees ? JSON.parse(storedEmployees).length : 2;
-        setCounts({ employees: employeeCount, attendance: 50, leaves: 5, performance: 8 });
+        const empCount = localStorage.getItem('employees') ? JSON.parse(localStorage.getItem('employees')).length : 2;
+        const attCount = localStorage.getItem('attendance') ? JSON.parse(localStorage.getItem('attendance')).length : 4;
+        const leaveCount = localStorage.getItem('leaves') ? JSON.parse(localStorage.getItem('leaves')).length : 2;
+        const perfCount = localStorage.getItem('performance') ? JSON.parse(localStorage.getItem('performance')).length : 2;
+        setCounts({ employees: empCount, attendance: attCount, leaves: leaveCount, performance: perfCount });
       }
     };
     fetchCounts();

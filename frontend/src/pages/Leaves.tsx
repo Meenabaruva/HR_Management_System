@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
 
 interface Employee {
   id: number;
@@ -40,35 +39,41 @@ const Leaves: React.FC = () => {
     fetchEmployees();
   }, []);
 
-  const fetchLeaves = async () => {
-    try {
-      const response = await axios.get('http://127.0.0.1:3002/api/leaves');
-      setLeaves(response.data);
-    } catch (error) {
-      console.error('Error fetching leaves', error);
-      alert('Backend not running. Please start the backend server.');
+  const fetchLeaves = () => {
+    const stored = localStorage.getItem('leaves');
+    if (stored) {
+      setLeaves(JSON.parse(stored));
+    } else {
+      const defaults = [
+        { id: 1, employee_id: 1, start_date: '2023-10-05', end_date: '2023-10-07', reason: 'Vacation', status: 'Approved' },
+        { id: 2, employee_id: 2, start_date: '2023-10-10', end_date: '2023-10-12', reason: 'Sick Leave', status: 'Pending' },
+      ];
+      setLeaves(defaults);
+      localStorage.setItem('leaves', JSON.stringify(defaults));
     }
   };
 
-  const fetchEmployees = async () => {
-    try {
-      const response = await axios.get('http://127.0.0.1:3002/api/employees');
-      setEmployees(response.data);
-    } catch (error) {
-      console.error('Error fetching employees', error);
-      alert('Backend not running. Please start the backend server.');
+  const fetchEmployees = () => {
+    const stored = localStorage.getItem('employees');
+    if (stored) {
+      setEmployees(JSON.parse(stored));
+    } else {
+      const defaults = [
+        { id: 1, name: 'John Doe', position: 'Manager', salary: 50000, hire_date: '2020-01-01', native_place: 'City A', department: 'HR', email: 'john@example.com' },
+        { id: 2, name: 'Jane Smith', position: 'Developer', salary: 60000, hire_date: '2019-05-15', native_place: 'City B', department: 'IT', email: 'jane@example.com' }
+      ];
+      setEmployees(defaults);
+      localStorage.setItem('employees', JSON.stringify(defaults));
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    try {
-      await axios.post('http://127.0.0.1:3002/api/leaves', form);
-      setForm({ employeeId: '', startDate: '', endDate: '', reason: '', status: 'Pending' });
-      fetchLeaves();
-    } catch (error) {
-      console.error('Error adding leave', error);
-    }
+    const newLeave = { id: Date.now(), employee_id: parseInt(form.employeeId), start_date: form.startDate, end_date: form.endDate, reason: form.reason, status: form.status };
+    const updated = [...leaves, newLeave];
+    setLeaves(updated);
+    localStorage.setItem('leaves', JSON.stringify(updated));
+    setForm({ employeeId: '', startDate: '', endDate: '', reason: '', status: 'Pending' });
   };
 
   return (

@@ -1,20 +1,39 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
 
 const Reports: React.FC = () => {
   const [reportData, setReportData] = useState<any[]>([]);
   const [reportType, setReportType] = useState<string>('');
 
-  const fetchReport = async (type: string) => {
-    try {
-      const response = await axios.get(`http://127.0.0.1:3002/api/reports/${type}`);
-      setReportData(response.data);
-      setReportType(type);
-    } catch (error) {
-      console.error('Error fetching report', error);
-      alert('Backend not running. Please start the backend server.');
+  const fetchReport = (type: string) => {
+    const stored = localStorage.getItem(type);
+    if (stored) {
+      setReportData(JSON.parse(stored));
+    } else {
+      let defaults: any[] = [];
+      if (type === 'employees') {
+        defaults = [
+          { id: 1, name: 'John Doe', position: 'Manager', salary: 50000, hire_date: '2020-01-01', native_place: 'City A', department: 'HR', email: 'john@example.com' },
+          { id: 2, name: 'Jane Smith', position: 'Developer', salary: 60000, hire_date: '2019-05-15', native_place: 'City B', department: 'IT', email: 'jane@example.com' }
+        ];
+      } else if (type === 'attendance') {
+        defaults = [
+          { id: 1, employee_id: 1, date: '2023-10-01', status: 'present' },
+          { id: 2, employee_id: 2, date: '2023-10-01', status: 'absent' }
+        ];
+      } else if (type === 'leaves') {
+        defaults = [
+          { id: 1, employee_id: 1, start_date: '2023-10-05', end_date: '2023-10-07', reason: 'Vacation', status: 'Approved' }
+        ];
+      } else if (type === 'performance') {
+        defaults = [
+          { id: 1, employee_id: 1, rating: 4, comments: 'Good performance', review_date: '2023-10-01' }
+        ];
+      }
+      setReportData(defaults);
+      localStorage.setItem(type, JSON.stringify(defaults));
     }
+    setReportType(type);
   };
 
 
