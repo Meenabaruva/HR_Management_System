@@ -4,6 +4,8 @@
   "description": "This is a comprehensive Human Resource Management System (HRMS) built with a Node.js backend using Express and MongoDB, and a frontend using vanilla JavaScript, HTML, and CSS. It provides features for managing employees, tracking attendance, handling leave requests, conducting performance reviews, generating reports, and user authentication.",
   "main": "index.js",
   "scripts": {
+    "start": "cd frontend && npm start",
+    "backend": "python backend/app.py",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -23,6 +25,11 @@
     "sequelize": "^6.37.7"
   },
   "devDependencies": {
-    "gh-pages": "^6.3.0"
+    "@types/node": "^24.7.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "@types/react-router-dom": "^5.3.3",
+    "gh-pages": "^6.3.0",
+    "typescript": "^5.9.3"
   }
 }

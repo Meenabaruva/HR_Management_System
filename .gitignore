@@ -51,3 +51,17 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Python installation (not part of project)
+python.exe
+python3.dll
+python313.dll
+pythonw.exe
+DLLs/
+Doc/
+include/
+Lib/
+libs/
+Scripts/
+tcl/
+var/
