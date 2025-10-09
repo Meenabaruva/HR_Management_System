@@ -27,8 +27,10 @@ const Dashboard: React.FC = () => {
         });
       } catch (error) {
         console.error('Error fetching counts', error);
-        // Set default counts for demo
-        setCounts({ employees: 10, attendance: 50, leaves: 5, performance: 8 });
+        // Load counts from localStorage for demo
+        const storedEmployees = localStorage.getItem('employees');
+        const employeeCount = storedEmployees ? JSON.parse(storedEmployees).length : 2;
+        setCounts({ employees: employeeCount, attendance: 50, leaves: 5, performance: 8 });
       }
     };
     fetchCounts();
