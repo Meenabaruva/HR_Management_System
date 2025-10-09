@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 const Login = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://127.0.0.1:3001/api/users/login', { username, password });
+      const response = await axios.post('/api/users/login', { username, password });
       if (response.data.message === 'Login successful') {
         localStorage.setItem('role', response.data.role);
-        history.push('/dashboard');
+        navigate('/dashboard');
       } else {
         alert('Invalid credentials');
       }
