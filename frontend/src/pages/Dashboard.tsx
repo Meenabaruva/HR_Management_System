@@ -27,11 +27,11 @@ const Dashboard: React.FC = () => {
         });
       } catch (error) {
         console.error('Error fetching counts', error);
-        // Load counts from localStorage for demo
-        const empCount = localStorage.getItem('employees') ? JSON.parse(localStorage.getItem('employees')).length : 2;
-        const attCount = localStorage.getItem('attendance') ? JSON.parse(localStorage.getItem('attendance')).length : 4;
-        const leaveCount = localStorage.getItem('leaves') ? JSON.parse(localStorage.getItem('leaves')).length : 2;
-        const perfCount = localStorage.getItem('performance') ? JSON.parse(localStorage.getItem('performance')).length : 2;
+        // Load counts from localStorage
+        const empCount = localStorage.getItem('employees') ? JSON.parse(localStorage.getItem('employees')).length : 0;
+        const attCount = localStorage.getItem('attendance') ? JSON.parse(localStorage.getItem('attendance')).length : 0;
+        const leaveCount = localStorage.getItem('leaves') ? JSON.parse(localStorage.getItem('leaves')).length : 0;
+        const perfCount = localStorage.getItem('performance') ? JSON.parse(localStorage.getItem('performance')).length : 0;
         setCounts({ employees: empCount, attendance: attCount, leaves: leaveCount, performance: perfCount });
       }
     };
