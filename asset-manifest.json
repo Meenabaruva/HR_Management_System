@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/HR_Management_System/static/css/main.a95f13cf.css",
+    "main.js": "/HR_Management_System/static/js/main.35626773.js",
+    "index.html": "/HR_Management_System/index.html",
+    "main.a95f13cf.css.map": "/HR_Management_System/static/css/main.a95f13cf.css.map",
+    "main.35626773.js.map": "/HR_Management_System/static/js/main.35626773.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.a95f13cf.css",
+    "static/js/main.35626773.js"
+  ]
+}
