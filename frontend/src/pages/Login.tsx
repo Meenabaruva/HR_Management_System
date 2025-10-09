@@ -10,7 +10,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('/api/users/login', { username, password });
+      const response = await axios.post('https://hr-management-system-1-824o.onrender.com/api/users/login', { username, password });
       if (response.data.message === 'Login successful') {
         localStorage.setItem('role', response.data.role);
         navigate('/dashboard');
