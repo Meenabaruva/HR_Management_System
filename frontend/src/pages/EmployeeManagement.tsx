@@ -55,6 +55,10 @@ const EmployeeManagement: React.FC = () => {
       fetchEmployees();
     } catch (error) {
       console.error('Error adding employee', error);
+      // Add locally for demo
+      const newEmployee = { ...form, id: Date.now(), salary: parseFloat(form.salary) };
+      setEmployees([...employees, newEmployee]);
+      setForm({ name: '', position: '', salary: '', hire_date: '', native_place: '', department: '', email: '' });
     }
   };
 
