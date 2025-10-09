@@ -40,7 +40,7 @@ const Performance: React.FC = () => {
 
   const fetchReviews = async () => {
     try {
-      const response = await axios.get('http://127.0.0.1:3001/api/performance');
+      const response = await axios.get('http://127.0.0.1:3002/api/performance');
       setReviews(response.data);
     } catch (error) {
       console.error('Error fetching performance reviews', error);
@@ -50,7 +50,7 @@ const Performance: React.FC = () => {
 
   const fetchEmployees = async () => {
     try {
-      const response = await axios.get('http://127.0.0.1:3001/api/employees');
+      const response = await axios.get('http://127.0.0.1:3002/api/employees');
       setEmployees(response.data);
     } catch (error) {
       console.error('Error fetching employees', error);
@@ -61,7 +61,7 @@ const Performance: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      await axios.post('http://127.0.0.1:3001/api/performance', form);
+      await axios.post('http://127.0.0.1:3002/api/performance', form);
       setForm({ employeeId: '', rating: 1, comments: '', reviewDate: '' });
       fetchReviews();
     } catch (error) {

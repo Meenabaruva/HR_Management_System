@@ -8,7 +8,7 @@ const Reports: React.FC = () => {
 
   const fetchReport = async (type: string) => {
     try {
-      const response = await axios.get(`http://127.0.0.1:3001/api/reports/${type}`);
+      const response = await axios.get(`http://127.0.0.1:3002/api/reports/${type}`);
       setReportData(response.data);
       setReportType(type);
     } catch (error) {

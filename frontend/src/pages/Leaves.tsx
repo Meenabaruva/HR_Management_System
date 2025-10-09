@@ -42,7 +42,7 @@ const Leaves: React.FC = () => {
 
   const fetchLeaves = async () => {
     try {
-      const response = await axios.get('http://127.0.0.1:3001/api/leaves');
+      const response = await axios.get('http://127.0.0.1:3002/api/leaves');
       setLeaves(response.data);
     } catch (error) {
       console.error('Error fetching leaves', error);
@@ -52,7 +52,7 @@ const Leaves: React.FC = () => {
 
   const fetchEmployees = async () => {
     try {
-      const response = await axios.get('http://127.0.0.1:3001/api/employees');
+      const response = await axios.get('http://127.0.0.1:3002/api/employees');
       setEmployees(response.data);
     } catch (error) {
       console.error('Error fetching employees', error);
@@ -63,7 +63,7 @@ const Leaves: React.FC = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://127.0.0.1:3001/api/leaves', form);
+      await axios.post('http://127.0.0.1:3002/api/leaves', form);
       setForm({ employeeId: '', startDate: '', endDate: '', reason: '', status: 'Pending' });
       fetchLeaves();
     } catch (error) {

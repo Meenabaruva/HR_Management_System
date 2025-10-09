@@ -15,10 +15,10 @@ const Dashboard: React.FC = () => {
   useEffect(() => {
     const fetchCounts = async () => {
       try {
-        const empRes = await axios.get('http://127.0.0.1:3001/api/employees');
-        const attRes = await axios.get('http://127.0.0.1:3001/api/attendance');
-        const leaveRes = await axios.get('http://127.0.0.1:3001/api/leaves');
-        const perfRes = await axios.get('http://127.0.0.1:3001/api/performance');
+        const empRes = await axios.get('http://127.0.0.1:3002/api/employees');
+        const attRes = await axios.get('http://127.0.0.1:3002/api/attendance');
+        const leaveRes = await axios.get('http://127.0.0.1:3002/api/leaves');
+        const perfRes = await axios.get('http://127.0.0.1:3002/api/performance');
         setCounts({
           employees: empRes.data.length,
           attendance: attRes.data.length,

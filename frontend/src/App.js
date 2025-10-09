@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
 import Login from './pages/Login';
@@ -14,15 +14,15 @@ function App() {
   return (
     <Router>
       <div className="App">
-        <Switch>
-          <Route exact path="/" component={Dashboard} />
-          <Route path="/login" component={Login} />
-          <Route path="/employees" component={EmployeeManagement} />
-          <Route path="/attendance" component={Attendance} />
-          <Route path="/leaves" component={Leaves} />
-          <Route path="/performance" component={Performance} />
-          <Route path="/reports" component={Reports} />
-        </Switch>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/employees" element={<EmployeeManagement />} />
+          <Route path="/attendance" element={<Attendance />} />
+          <Route path="/leaves" element={<Leaves />} />
+          <Route path="/performance" element={<Performance />} />
+          <Route path="/reports" element={<Reports />} />
+        </Routes>
       </div>
     </Router>
   );
