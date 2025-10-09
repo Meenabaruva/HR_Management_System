@@ -39,11 +39,19 @@ const EmployeeManagement: React.FC = () => {
       setEmployees(response.data);
     } catch (error) {
       console.error('Error fetching employees', error);
-      // Set default employees for demo
-      setEmployees([
-        { id: 1, name: 'John Doe', position: 'Manager', salary: 50000, hire_date: '2020-01-01', native_place: 'City A', department: 'HR', email: 'john@example.com' },
-        { id: 2, name: 'Jane Smith', position: 'Developer', salary: 60000, hire_date: '2019-05-15', native_place: 'City B', department: 'IT', email: 'jane@example.com' }
-      ]);
+      // Load from localStorage for demo
+      const stored = localStorage.getItem('employees');
+      if (stored) {
+        setEmployees(JSON.parse(stored));
+      } else {
+        // Set default employees for demo
+        const defaults = [
+          { id: 1, name: 'John Doe', position: 'Manager', salary: 50000, hire_date: '2020-01-01', native_place: 'City A', department: 'HR', email: 'john@example.com' },
+          { id: 2, name: 'Jane Smith', position: 'Developer', salary: 60000, hire_date: '2019-05-15', native_place: 'City B', department: 'IT', email: 'jane@example.com' }
+        ];
+        setEmployees(defaults);
+        localStorage.setItem('employees', JSON.stringify(defaults));
+      }
     }
   };
 
@@ -57,7 +65,9 @@ const EmployeeManagement: React.FC = () => {
       console.error('Error adding employee', error);
       // Add locally for demo
       const newEmployee = { ...form, id: Date.now(), salary: parseFloat(form.salary) };
-      setEmployees([...employees, newEmployee]);
+      const updated = [...employees, newEmployee];
+      setEmployees(updated);
+      localStorage.setItem('employees', JSON.stringify(updated));
       setForm({ name: '', position: '', salary: '', hire_date: '', native_place: '', department: '', email: '' });
     }
   };
@@ -68,6 +78,10 @@ const EmployeeManagement: React.FC = () => {
       fetchEmployees();
     } catch (error) {
       console.error('Error deleting employee', error);
+      // Delete locally for demo
+      const updated = employees.filter(emp => emp.id !== id);
+      setEmployees(updated);
+      localStorage.setItem('employees', JSON.stringify(updated));
     }
   };
 
