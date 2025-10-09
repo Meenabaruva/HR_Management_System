@@ -35,18 +35,22 @@ const EmployeeManagement: React.FC = () => {
 
   const fetchEmployees = async () => {
     try {
-      const response = await axios.get('http://127.0.0.1:3002/api/employees');
+      const response = await axios.get('https://hr-management-system-1-824o.onrender.com/api/employees');
       setEmployees(response.data);
     } catch (error) {
       console.error('Error fetching employees', error);
-      alert('Backend not running. Please start the backend server.');
+      // Set default employees for demo
+      setEmployees([
+        { id: 1, name: 'John Doe', position: 'Manager', salary: 50000, hire_date: '2020-01-01', native_place: 'City A', department: 'HR', email: 'john@example.com' },
+        { id: 2, name: 'Jane Smith', position: 'Developer', salary: 60000, hire_date: '2019-05-15', native_place: 'City B', department: 'IT', email: 'jane@example.com' }
+      ]);
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://127.0.0.1:3002/api/employees', form);
+      await axios.post('https://hr-management-system-1-824o.onrender.com/api/employees', form);
       setForm({ name: '', position: '', salary: '', hire_date: '', native_place: '', department: '', email: '' });
       fetchEmployees();
     } catch (error) {
@@ -56,7 +60,7 @@ const EmployeeManagement: React.FC = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://127.0.0.1:3002/api/employees/${id}`);
+      await axios.delete(`https://hr-management-system-1-824o.onrender.com/api/employees/${id}`);
       fetchEmployees();
     } catch (error) {
       console.error('Error deleting employee', error);
