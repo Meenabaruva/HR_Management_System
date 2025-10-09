@@ -65,3 +65,6 @@ libs/
 Scripts/
 tcl/
 var/
+
+# DLL files
+*.dll
