@@ -12,7 +12,7 @@ import Reports from './pages/Reports';
 
 function App() {
   return (
-    <Router>
+    <Router basename="/HR_Management_System">
       <div className="App">
         <Routes>
           <Route path="/" element={<Dashboard />} />
