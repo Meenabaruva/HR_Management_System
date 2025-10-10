@@ -71,16 +71,33 @@ def home():
 # Routes
 @app.route('/api/employees', methods=['GET'])
 def get_employees():
-    return jsonify([])
+    try:
+        employees = Employee.query.all()
+        return jsonify([{'id': e.id, 'name': e.name, 'position': e.position, 'salary': e.salary, 'hire_date': str(e.hire_date), 'native_place': e.native_place, 'department': e.department, 'email': e.email} for e in employees])
+    except Exception as e:
+        return jsonify({'error': 'Failed to fetch employees', 'details': str(e)}), 500
 
 @app.route('/api/employees', methods=['POST'])
 def add_employee():
     data = request.get_json()
-    return jsonify({'id': 1, 'name': data['name'], 'position': data['position'], 'salary': data['salary'], 'hire_date': data['hire_date'], 'native_place': data['native_place'], 'department': data['department'], 'email': data['email']})
+    try:
+        hire_date = datetime.strptime(data['hire_date'], '%Y-%m-%d').date()
+        new_emp = Employee(name=data['name'], position=data['position'], salary=data['salary'], hire_date=hire_date, native_place=data['native_place'], department=data['department'], email=data['email'])
+        db.session.add(new_emp)
+        db.session.commit()
+        return jsonify({'id': new_emp.id, 'name': new_emp.name, 'position': new_emp.position, 'salary': new_emp.salary, 'hire_date': str(new_emp.hire_date), 'native_place': new_emp.native_place, 'department': new_emp.department, 'email': new_emp.email})
+    except Exception as e:
+        return jsonify({'error': 'Failed to add employee', 'details': str(e)}), 500
 
 @app.route('/api/employees/<int:id>', methods=['DELETE'])
 def delete_employee(id):
-    return jsonify({'message': 'Deleted'})
+    try:
+        emp = Employee.query.get_or_404(id)
+        db.session.delete(emp)
+        db.session.commit()
+        return jsonify({'message': 'Deleted'})
+    except Exception as e:
+        return jsonify({'error': 'Failed to delete employee', 'details': str(e)}), 500
 
 @app.route('/api/attendance', methods=['GET'])
 def get_attendance():
