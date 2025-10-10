@@ -18,6 +18,9 @@ CORS(app, resources={
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'sqlite:///hr.db')
 db = SQLAlchemy(app)
 
+with app.app_context():
+    db.create_all()
+
 # Models
 class Employee(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -156,8 +159,3 @@ def get_performance_report():
     reviews = PerformanceReview.query.all()
     report = [{'id': r.id, 'employee_id': r.employee_id, 'rating': r.rating, 'comments': r.comments, 'review_date': r.review_date} for r in reviews]
     return jsonify(report)
-
-if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()
-    app.run(debug=True, port=5000)
