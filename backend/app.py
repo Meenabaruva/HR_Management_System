@@ -15,8 +15,8 @@ CORS(app, resources={
         "allow_headers": ["Content-Type", "Authorization"]
     }
 })
-app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'sqlite:///hr.db')
-db = SQLAlchemy(app)
+# app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'sqlite:///hr.db')
+# db = SQLAlchemy(app)
 
 # with app.app_context():
 #     db.create_all()  # Commented out to allow app to load; uncomment after setting DATABASE_URL
