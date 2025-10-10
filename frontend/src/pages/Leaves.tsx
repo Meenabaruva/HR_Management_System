@@ -42,7 +42,7 @@ const Leaves: React.FC = () => {
 
   const fetchLeaves = async () => {
     try {
-      const response = await axios.get('https://hr-management-system-zh7q-git-main-meenabaruvas-projects.vercel.app/api/leaves');
+      const response = await axios.get('https://hr-management-system-ppgk.vercel.app/api/leaves');
       setLeaves(response.data);
     } catch (error) {
       console.error('Error fetching leaves', error);
@@ -78,7 +78,7 @@ const Leaves: React.FC = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('https://hr-management-system-zh7q-git-main-meenabaruvas-projects.vercel.app/api/leaves', form);
+      await axios.post('https://hr-management-system-ppgk.vercel.app/api/leaves', form);
       fetchLeaves();
     } catch (error) {
       console.error('Error adding leave', error);
