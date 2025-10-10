@@ -15,7 +15,7 @@ const Dashboard: React.FC = () => {
   useEffect(() => {
     const fetchCounts = async () => {
       try {
-        const empRes = await axios.get('https://hr-management-system-ppgk.vercel.app/api/employees');
+        const empRes = await axios.get('https://hr-management-system-ppgk.vercel.app/');
         const attRes = await axios.get('https://hr-management-system-ppgk.vercel.app/api/attendance');
         const leaveRes = await axios.get('https://hr-management-system-ppgk.vercel.app/api/leaves');
         const perfRes = await axios.get('https://hr-management-system-ppgk.vercel.app/api/performance');
