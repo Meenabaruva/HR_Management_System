@@ -15,10 +15,10 @@ const Dashboard: React.FC = () => {
   useEffect(() => {
     const fetchCounts = async () => {
       try {
-        const empRes = await axios.get('https://hr-management-system-3-ne4x.onrender.com/api/employees');
-        const attRes = await axios.get('https://hr-management-system-3-ne4x.onrender.com/api/attendance');
-        const leaveRes = await axios.get('https://hr-management-system-3-ne4x.onrender.com/api/leaves');
-        const perfRes = await axios.get('https://hr-management-system-3-ne4x.onrender.com/api/performance');
+        const empRes = await axios.get('https://backend-pc748knbg-meenabaruvas-projects.vercel.app/api/employees');
+        const attRes = await axios.get('https://backend-pc748knbg-meenabaruvas-projects.vercel.app/api/attendance');
+        const leaveRes = await axios.get('https://backend-pc748knbg-meenabaruvas-projects.vercel.app/api/leaves');
+        const perfRes = await axios.get('https://backend-pc748knbg-meenabaruvas-projects.vercel.app/api/performance');
         setCounts({
           employees: empRes.data.length,
           attendance: attRes.data.length,
