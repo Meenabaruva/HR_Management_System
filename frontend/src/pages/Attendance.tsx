@@ -38,7 +38,7 @@ const Attendance: React.FC = () => {
 
   const fetchAttendance = async () => {
     try {
-      const response = await axios.get('https://hr-management-system-ppgk.vercel.app/api/attendance');
+      const response = await axios.get('https://hr-management-system-22.onrender.com/api/attendance');
       setAttendance(response.data);
     } catch (error) {
       console.error('Error fetching attendance', error);
@@ -76,7 +76,7 @@ const Attendance: React.FC = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('https://hr-management-system-ppgk.vercel.app/api/attendance', form);
+      await axios.post('https://hr-management-system-22.onrender.com/api/attendance', form);
       fetchAttendance();
     } catch (error) {
       console.error('Error adding attendance', error);
