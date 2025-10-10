@@ -15,49 +15,49 @@ CORS(app, resources={
         "allow_headers": ["Content-Type", "Authorization"]
     }
 })
-# app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'sqlite:///hr.db')
-# db = SQLAlchemy(app)
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'sqlite:///hr.db')
+db = SQLAlchemy(app)
 
-# with app.app_context():
-#     db.create_all()  # Commented out to allow app to load; uncomment after setting DATABASE_URL
+with app.app_context():
+    db.create_all()
 
-# # Models
-# class Employee(db.Model):
-#     id = db.Column(db.Integer, primary_key=True)
-#     name = db.Column(db.String(100), nullable=False)
-#     position = db.Column(db.String(100), nullable=False)
-#     salary = db.Column(db.Float, nullable=False)
-#     hire_date = db.Column(db.Date, nullable=False)
-#     native_place = db.Column(db.String(100), nullable=False)
-#     department = db.Column(db.String(100), nullable=False)
-#     email = db.Column(db.String(100), unique=True, nullable=False)
+# Models
+class Employee(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    position = db.Column(db.String(100), nullable=False)
+    salary = db.Column(db.Float, nullable=False)
+    hire_date = db.Column(db.Date, nullable=False)
+    native_place = db.Column(db.String(100), nullable=False)
+    department = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(100), unique=True, nullable=False)
 
-# class Attendance(db.Model):
-#     id = db.Column(db.Integer, primary_key=True)
-#     employee_id = db.Column(db.Integer, db.ForeignKey('employee.id'), nullable=False)
-#     date = db.Column(db.String(10), nullable=False)
-#     status = db.Column(db.String(20), nullable=False)
+class Attendance(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    employee_id = db.Column(db.Integer, db.ForeignKey('employee.id'), nullable=False)
+    date = db.Column(db.String(10), nullable=False)
+    status = db.Column(db.String(20), nullable=False)
 
-# class Leave(db.Model):
-#     id = db.Column(db.Integer, primary_key=True)
-#     employee_id = db.Column(db.Integer, db.ForeignKey('employee.id'), nullable=False)
-#     start_date = db.Column(db.String(10), nullable=False)
-#     end_date = db.Column(db.String(10), nullable=False)
-#     reason = db.Column(db.String(200), nullable=False)
-#     status = db.Column(db.String(20), default='Pending')
+class Leave(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    employee_id = db.Column(db.Integer, db.ForeignKey('employee.id'), nullable=False)
+    start_date = db.Column(db.String(10), nullable=False)
+    end_date = db.Column(db.String(10), nullable=False)
+    reason = db.Column(db.String(200), nullable=False)
+    status = db.Column(db.String(20), default='Pending')
 
-# class PerformanceReview(db.Model):
-#     id = db.Column(db.Integer, primary_key=True)
-#     employee_id = db.Column(db.Integer, db.ForeignKey('employee.id'), nullable=False)
-#     rating = db.Column(db.Integer, nullable=False)
-#     comments = db.Column(db.String(500), nullable=False)
-#     review_date = db.Column(db.String(10), nullable=False)
+class PerformanceReview(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    employee_id = db.Column(db.Integer, db.ForeignKey('employee.id'), nullable=False)
+    rating = db.Column(db.Integer, nullable=False)
+    comments = db.Column(db.String(500), nullable=False)
+    review_date = db.Column(db.String(10), nullable=False)
 
-# class User(db.Model):
-#     id = db.Column(db.Integer, primary_key=True)
-#     username = db.Column(db.String(100), unique=True, nullable=False)
-#     password = db.Column(db.String(100), nullable=False)
-#     role = db.Column(db.String(50), nullable=False)
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(100), unique=True, nullable=False)
+    password = db.Column(db.String(100), nullable=False)
+    role = db.Column(db.String(50), nullable=False)
 
 # Routes
 @app.route('/')
