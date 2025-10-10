@@ -1,5 +1,7 @@
 # HRMS (Human Resource Management System)
 
+**Updated: Backend deployed on Vercel, Frontend on GitHub Pages**
+
 ## Project Overview
 This is a comprehensive Human Resource Management System (HRMS) built with a Node.js backend using Express and MongoDB, and a frontend using vanilla JavaScript, HTML, and CSS. It provides features for managing employees, tracking attendance, handling leave requests, conducting performance reviews, generating reports, and user authentication.
 
