@@ -4,6 +4,7 @@ from flask_cors import CORS
 import os
 from dotenv import load_dotenv
 from datetime import datetime
+from urllib.parse import urlparse
 
 load_dotenv()
 
@@ -15,15 +16,28 @@ CORS(app, resources={
         "allow_headers": ["Content-Type", "Authorization"]
     }
 })
-app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'sqlite:///hr.db')
-db = SQLAlchemy(app)
 
-try:
-    with app.app_context():
-        db.create_all()
-except Exception as e:
-    print(f"Database initialization failed: {e}")
-    # Continue without database
+
+database_url = os.getenv("DATABASE_URL", "sqlite:///hr.db")
+
+# If it's a Neon Postgres URL, ensure SSL is used
+if database_url.startswith("postgres://") or database_url.startswith("postgresql://"):
+    if "sslmode" not in database_url:
+        if "?" in database_url:
+            database_url += "&sslmode=require"
+        else:
+            database_url += "?sslmode=require"
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+
+# try:
+#     with app.app_context():
+#         db.create_all()
+# except Exception as e:
+#     print(f"Database initialization failed: {e}")
+#     # Continue without database
 
 # Models
 class Employee(db.Model):
