@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import axios from 'axios';
 
 interface Employee {
   id: number;
@@ -37,17 +38,24 @@ const Performance: React.FC = () => {
     fetchEmployees();
   }, []);
 
-  const fetchReviews = () => {
-    const stored = localStorage.getItem('performance');
-    if (stored) {
-      setReviews(JSON.parse(stored));
-    } else {
-      const defaults = [
-        { id: 1, employee_id: 1, rating: 4, comments: 'Good performance', review_date: '2023-10-01' },
-        { id: 2, employee_id: 2, rating: 5, comments: 'Excellent work', review_date: '2023-10-01' },
-      ];
-      setReviews(defaults);
-      localStorage.setItem('performance', JSON.stringify(defaults));
+  const fetchReviews = async () => {
+    try {
+      const response = await axios.get('https://hr-management-system-zh7q-git-main-meenabaruvas-projects.vercel.app/api/performance');
+      setReviews(response.data);
+    } catch (error) {
+      console.error('Error fetching performance reviews', error);
+      // Fallback to localStorage
+      const stored = localStorage.getItem('performance');
+      if (stored) {
+        setReviews(JSON.parse(stored));
+      } else {
+        const defaults = [
+          { id: 1, employee_id: 1, rating: 4, comments: 'Good performance', review_date: '2023-10-01' },
+          { id: 2, employee_id: 2, rating: 5, comments: 'Excellent work', review_date: '2023-10-01' },
+        ];
+        setReviews(defaults);
+        localStorage.setItem('performance', JSON.stringify(defaults));
+      }
     }
   };
 
@@ -65,12 +73,19 @@ const Performance: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const newReview = { id: Date.now(), employee_id: parseInt(form.employeeId), rating: form.rating, comments: form.comments, review_date: form.reviewDate };
-    const updated = [...reviews, newReview];
-    setReviews(updated);
-    localStorage.setItem('performance', JSON.stringify(updated));
+    try {
+      await axios.post('https://hr-management-system-zh7q-git-main-meenabaruvas-projects.vercel.app/api/performance', form);
+      fetchReviews();
+    } catch (error) {
+      console.error('Error adding performance review', error);
+      // Fallback to localStorage
+      const newReview = { id: Date.now(), employee_id: parseInt(form.employeeId), rating: form.rating, comments: form.comments, review_date: form.reviewDate };
+      const updated = [...reviews, newReview];
+      setReviews(updated);
+      localStorage.setItem('performance', JSON.stringify(updated));
+    }
     setForm({ employeeId: '', rating: 1, comments: '', reviewDate: '' });
   };
 

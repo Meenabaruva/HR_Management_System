@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import axios from 'axios';
 
 interface Employee {
   id: number;
@@ -35,19 +36,26 @@ const Attendance: React.FC = () => {
     fetchEmployees();
   }, []);
 
-  const fetchAttendance = () => {
-    const stored = localStorage.getItem('attendance');
-    if (stored) {
-      setAttendance(JSON.parse(stored));
-    } else {
-      const defaults = [
-        { id: 1, employee_id: 1, date: '2023-10-01', status: 'present' },
-        { id: 2, employee_id: 2, date: '2023-10-01', status: 'absent' },
-        { id: 3, employee_id: 1, date: '2023-10-02', status: 'present' },
-        { id: 4, employee_id: 2, date: '2023-10-02', status: 'late' },
-      ];
-      setAttendance(defaults);
-      localStorage.setItem('attendance', JSON.stringify(defaults));
+  const fetchAttendance = async () => {
+    try {
+      const response = await axios.get('https://hr-management-system-zh7q-git-main-meenabaruvas-projects.vercel.app/api/attendance');
+      setAttendance(response.data);
+    } catch (error) {
+      console.error('Error fetching attendance', error);
+      // Fallback to localStorage
+      const stored = localStorage.getItem('attendance');
+      if (stored) {
+        setAttendance(JSON.parse(stored));
+      } else {
+        const defaults = [
+          { id: 1, employee_id: 1, date: '2023-10-01', status: 'present' },
+          { id: 2, employee_id: 2, date: '2023-10-01', status: 'absent' },
+          { id: 3, employee_id: 1, date: '2023-10-02', status: 'present' },
+          { id: 4, employee_id: 2, date: '2023-10-02', status: 'late' },
+        ];
+        setAttendance(defaults);
+        localStorage.setItem('attendance', JSON.stringify(defaults));
+      }
     }
   };
 
@@ -65,12 +73,19 @@ const Attendance: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const newAttendance = { id: Date.now(), employee_id: parseInt(form.employeeId), date: form.date, status: form.status };
-    const updated = [...attendance, newAttendance];
-    setAttendance(updated);
-    localStorage.setItem('attendance', JSON.stringify(updated));
+    try {
+      await axios.post('https://hr-management-system-zh7q-git-main-meenabaruvas-projects.vercel.app/api/attendance', form);
+      fetchAttendance();
+    } catch (error) {
+      console.error('Error adding attendance', error);
+      // Fallback to localStorage
+      const newAttendance = { id: Date.now(), employee_id: parseInt(form.employeeId), date: form.date, status: form.status };
+      const updated = [...attendance, newAttendance];
+      setAttendance(updated);
+      localStorage.setItem('attendance', JSON.stringify(updated));
+    }
     setForm({ employeeId: '', date: '', status: 'present' });
   };
 

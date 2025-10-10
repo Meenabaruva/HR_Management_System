@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import axios from 'axios';
 
 interface Employee {
   id: number;
@@ -39,17 +40,24 @@ const Leaves: React.FC = () => {
     fetchEmployees();
   }, []);
 
-  const fetchLeaves = () => {
-    const stored = localStorage.getItem('leaves');
-    if (stored) {
-      setLeaves(JSON.parse(stored));
-    } else {
-      const defaults = [
-        { id: 1, employee_id: 1, start_date: '2023-10-05', end_date: '2023-10-07', reason: 'Vacation', status: 'Approved' },
-        { id: 2, employee_id: 2, start_date: '2023-10-10', end_date: '2023-10-12', reason: 'Sick Leave', status: 'Pending' },
-      ];
-      setLeaves(defaults);
-      localStorage.setItem('leaves', JSON.stringify(defaults));
+  const fetchLeaves = async () => {
+    try {
+      const response = await axios.get('https://hr-management-system-zh7q-git-main-meenabaruvas-projects.vercel.app/api/leaves');
+      setLeaves(response.data);
+    } catch (error) {
+      console.error('Error fetching leaves', error);
+      // Fallback to localStorage
+      const stored = localStorage.getItem('leaves');
+      if (stored) {
+        setLeaves(JSON.parse(stored));
+      } else {
+        const defaults = [
+          { id: 1, employee_id: 1, start_date: '2023-10-05', end_date: '2023-10-07', reason: 'Vacation', status: 'Approved' },
+          { id: 2, employee_id: 2, start_date: '2023-10-10', end_date: '2023-10-12', reason: 'Sick Leave', status: 'Pending' },
+        ];
+        setLeaves(defaults);
+        localStorage.setItem('leaves', JSON.stringify(defaults));
+      }
     }
   };
 
@@ -67,12 +75,19 @@ const Leaves: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const newLeave = { id: Date.now(), employee_id: parseInt(form.employeeId), start_date: form.startDate, end_date: form.endDate, reason: form.reason, status: form.status };
-    const updated = [...leaves, newLeave];
-    setLeaves(updated);
-    localStorage.setItem('leaves', JSON.stringify(updated));
+    try {
+      await axios.post('https://hr-management-system-zh7q-git-main-meenabaruvas-projects.vercel.app/api/leaves', form);
+      fetchLeaves();
+    } catch (error) {
+      console.error('Error adding leave', error);
+      // Fallback to localStorage
+      const newLeave = { id: Date.now(), employee_id: parseInt(form.employeeId), start_date: form.startDate, end_date: form.endDate, reason: form.reason, status: form.status };
+      const updated = [...leaves, newLeave];
+      setLeaves(updated);
+      localStorage.setItem('leaves', JSON.stringify(updated));
+    }
     setForm({ employeeId: '', startDate: '', endDate: '', reason: '', status: 'Pending' });
   };
 
