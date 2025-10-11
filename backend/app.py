@@ -1,10 +1,9 @@
 from flask import Flask, request, jsonify
-from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
 import os
 from dotenv import load_dotenv
+from pymongo import MongoClient
 from datetime import datetime
-from urllib.parse import urlparse
 
 load_dotenv()
 
@@ -25,76 +24,13 @@ CORS(app, resources={
 # -----------------------------
 # ✅ Configure Database
 # -----------------------------
-database_url = os.getenv("DATABASE_URL", "sqlite:///hr.db")
-
-if database_url.startswith("postgres://") or database_url.startswith("postgresql://"):
-    if "sslmode" not in database_url:
-        if "?" in database_url:
-            database_url += "&sslmode=require"
-        else:
-            database_url += "?sslmode=require"
-
-app.config["SQLALCHEMY_DATABASE_URI"] = database_url
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-
-# ✅ ADD THIS LINE (it was missing)
-db = SQLAlchemy(app)
+mongo_uri = os.getenv("MONGO_URI", "mongodb://localhost:27017/hrms")
+client = MongoClient(mongo_uri)
+db = client.hrms
 # -----------------------------
 
-# ✅ Optional: create tables on startup
-try:
-    with app.app_context():
-        db.create_all()
-        print("✅ Database initialized successfully")
-except Exception as e:
-    print(f"❌ Database initialization failed: {e}")
-
 # -----------------------------
-# MODELS
-# -----------------------------
-class Employee(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), nullable=False)
-    position = db.Column(db.String(100), nullable=False)
-    salary = db.Column(db.Float, nullable=False)
-    hire_date = db.Column(db.Date, nullable=False)
-    native_place = db.Column(db.String(100), nullable=False)
-    department = db.Column(db.String(100), nullable=False)
-    email = db.Column(db.String(100), unique=True, nullable=False)
-
-
-class Attendance(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    employee_id = db.Column(db.Integer, db.ForeignKey('employee.id'), nullable=False)
-    date = db.Column(db.String(10), nullable=False)
-    status = db.Column(db.String(20), nullable=False)
-
-
-class Leave(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    employee_id = db.Column(db.Integer, db.ForeignKey('employee.id'), nullable=False)
-    start_date = db.Column(db.String(10), nullable=False)
-    end_date = db.Column(db.String(10), nullable=False)
-    reason = db.Column(db.String(200), nullable=False)
-    status = db.Column(db.String(20), default='Pending')
-
-
-class PerformanceReview(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    employee_id = db.Column(db.Integer, db.ForeignKey('employee.id'), nullable=False)
-    rating = db.Column(db.Integer, nullable=False)
-    comments = db.Column(db.String(500), nullable=False)
-    review_date = db.Column(db.String(10), nullable=False)
-
-
-class User(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(100), unique=True, nullable=False)
-    password = db.Column(db.String(100), nullable=False)
-    role = db.Column(db.String(50), nullable=False)
-
-# -----------------------------
-# ROUTES (unchanged)
+# ROUTES
 # -----------------------------
 @app.route('/')
 def home():
@@ -106,8 +42,8 @@ def home():
 @app.route('/api/employees', methods=['GET'])
 def get_employees():
     try:
-        employees = Employee.query.all()
-        return jsonify([{'id': e.id, 'name': e.name, 'position': e.position, 'salary': e.salary, 'hire_date': str(e.hire_date), 'native_place': e.native_place, 'department': e.department, 'email': e.email} for e in employees])
+        employees = list(db.employees.find({}, {'_id': 0}))
+        return jsonify(employees)
     except Exception as e:
         return jsonify({'error': 'Failed to fetch employees', 'details': str(e)}), 500
 
@@ -115,20 +51,30 @@ def get_employees():
 def add_employee():
     data = request.get_json()
     try:
-        hire_date = datetime.strptime(data['hire_date'], '%Y-%m-%d').date()
-        new_emp = Employee(name=data['name'], position=data['position'], salary=data['salary'], hire_date=hire_date, native_place=data['native_place'], department=data['department'], email=data['email'])
-        db.session.add(new_emp)
-        db.session.commit()
-        return jsonify({'id': new_emp.id, 'name': new_emp.name, 'position': new_emp.position, 'salary': new_emp.salary, 'hire_date': str(new_emp.hire_date), 'native_place': new_emp.native_place, 'department': new_emp.department, 'email': new_emp.email})
+        # Get next id
+        last_emp = db.employees.find_one(sort=[('id', -1)])
+        next_id = (last_emp['id'] + 1) if last_emp else 1
+        employee = {
+            'id': next_id,
+            'name': data['name'],
+            'position': data['position'],
+            'salary': float(data['salary']),
+            'hire_date': data['hire_date'],
+            'native_place': data['native_place'],
+            'department': data['department'],
+            'email': data['email']
+        }
+        db.employees.insert_one(employee)
+        return jsonify(employee)
     except Exception as e:
         return jsonify({'error': 'Failed to add employee', 'details': str(e)}), 500
 
 @app.route('/api/employees/<int:id>', methods=['DELETE'])
 def delete_employee(id):
     try:
-        emp = Employee.query.get_or_404(id)
-        db.session.delete(emp)
-        db.session.commit()
+        result = db.employees.delete_one({'id': id})
+        if result.deleted_count == 0:
+            return jsonify({'error': 'Employee not found'}), 404
         return jsonify({'message': 'Deleted'})
     except Exception as e:
         return jsonify({'error': 'Failed to delete employee', 'details': str(e)}), 500
@@ -136,8 +82,8 @@ def delete_employee(id):
 @app.route('/api/attendance', methods=['GET'])
 def get_attendance():
     try:
-        attendance = Attendance.query.all()
-        return jsonify([{'id': a.id, 'employee_id': a.employee_id, 'date': a.date, 'status': a.status} for a in attendance])
+        attendance = list(db.attendance.find({}, {'_id': 0}))
+        return jsonify(attendance)
     except Exception as e:
         return jsonify({'error': 'Failed to fetch attendance', 'details': str(e)}), 500
 
@@ -145,18 +91,24 @@ def get_attendance():
 def add_attendance():
     data = request.get_json()
     try:
-        new_att = Attendance(employee_id=data['employeeId'], date=data['date'], status=data['status'])
-        db.session.add(new_att)
-        db.session.commit()
-        return jsonify({'id': new_att.id, 'employee_id': new_att.employee_id, 'date': new_att.date, 'status': new_att.status})
+        last_att = db.attendance.find_one(sort=[('id', -1)])
+        next_id = (last_att['id'] + 1) if last_att else 1
+        att = {
+            'id': next_id,
+            'employee_id': data['employeeId'],
+            'date': data['date'],
+            'status': data['status']
+        }
+        db.attendance.insert_one(att)
+        return jsonify(att)
     except Exception as e:
         return jsonify({'error': 'Failed to add attendance', 'details': str(e)}), 500
 
 @app.route('/api/leaves', methods=['GET'])
 def get_leaves():
     try:
-        leaves = Leave.query.all()
-        return jsonify([{'id': l.id, 'employee_id': l.employee_id, 'start_date': l.start_date, 'end_date': l.end_date, 'reason': l.reason, 'status': l.status} for l in leaves])
+        leaves = list(db.leaves.find({}, {'_id': 0}))
+        return jsonify(leaves)
     except Exception as e:
         return jsonify({'error': 'Failed to fetch leaves', 'details': str(e)}), 500
 
@@ -164,18 +116,26 @@ def get_leaves():
 def add_leave():
     data = request.get_json()
     try:
-        new_leave = Leave(employee_id=data['employeeId'], start_date=data['startDate'], end_date=data['endDate'], reason=data['reason'], status=data.get('status', 'Pending'))
-        db.session.add(new_leave)
-        db.session.commit()
-        return jsonify({'id': new_leave.id, 'employee_id': new_leave.employee_id, 'start_date': new_leave.start_date, 'end_date': new_leave.end_date, 'reason': new_leave.reason, 'status': new_leave.status})
+        last_leave = db.leaves.find_one(sort=[('id', -1)])
+        next_id = (last_leave['id'] + 1) if last_leave else 1
+        leave = {
+            'id': next_id,
+            'employee_id': data['employeeId'],
+            'start_date': data['startDate'],
+            'end_date': data['endDate'],
+            'reason': data['reason'],
+            'status': data.get('status', 'Pending')
+        }
+        db.leaves.insert_one(leave)
+        return jsonify(leave)
     except Exception as e:
         return jsonify({'error': 'Failed to add leave', 'details': str(e)}), 500
 
 @app.route('/api/performance', methods=['GET'])
 def get_performance():
     try:
-        reviews = PerformanceReview.query.all()
-        return jsonify([{'id': r.id, 'employee_id': r.employee_id, 'rating': r.rating, 'comments': r.comments, 'review_date': r.review_date} for r in reviews])
+        reviews = list(db.performance.find({}, {'_id': 0}))
+        return jsonify(reviews)
     except Exception as e:
         return jsonify({'error': 'Failed to fetch performance', 'details': str(e)}), 500
 
@@ -183,9 +143,16 @@ def get_performance():
 def add_performance():
     data = request.get_json()
     try:
-        new_review = PerformanceReview(employee_id=data['employeeId'], rating=data['rating'], comments=data['comments'], review_date=data['reviewDate'])
-        db.session.add(new_review)
-        db.session.commit()
-        return jsonify({'id': new_review.id, 'employee_id': new_review.employee_id, 'rating': new_review.rating, 'comments': new_review.comments, 'review_date': new_review.review_date})
+        last_review = db.performance.find_one(sort=[('id', -1)])
+        next_id = (last_review['id'] + 1) if last_review else 1
+        review = {
+            'id': next_id,
+            'employee_id': data['employeeId'],
+            'rating': data['rating'],
+            'comments': data['comments'],
+            'review_date': data['reviewDate']
+        }
+        db.performance.insert_one(review)
+        return jsonify(review)
     except Exception as e:
         return jsonify({'error': 'Failed to add performance', 'details': str(e)}), 500

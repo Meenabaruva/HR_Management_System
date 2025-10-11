@@ -3,7 +3,7 @@
 **Updated: Backend deployed on Vercel, Frontend on GitHub Pages**
 
 ## Project Overview
-This is a comprehensive Human Resource Management System (HRMS) built with a Node.js backend using Express and MongoDB, and a frontend using vanilla JavaScript, HTML, and CSS. It provides features for managing employees, tracking attendance, handling leave requests, conducting performance reviews, generating reports, and user authentication.
+This is a comprehensive Human Resource Management System (HRMS) built with a Python Flask backend using MongoDB, and a React frontend. It provides features for managing employees, tracking attendance, handling leave requests, conducting performance reviews, generating reports, and user authentication.
 
 ## Features
 - User authentication and authorization (admin, manager, employee roles)
@@ -18,28 +18,37 @@ This is a comprehensive Human Resource Management System (HRMS) built with a Nod
 
 ### Backend Setup
 1. Navigate to the backend directory:
-   ```
-   cd backend
-   ```
+    ```
+    cd backend
+    ```
 2. Install dependencies:
-   ```
-   npm install
-   ```
+    ```
+    pip install -r requirements.txt
+    ```
 3. Create a `.env` file in the backend directory with the following content:
-   ```
-   MONGO_URI=mongodb://localhost:27017/hrms
-   JWT_SECRET=your_secret
-   ```
+    ```
+    MONGO_URI=mongodb://localhost:27017/hrms
+    ```
 4. Start the backend server:
-   ```
-   npm start
-   ```
-   The server will run on port 3000.
+    ```
+    python app.py
+    ```
+    The server will run on port 5000.
 
 ### Frontend Setup
-After starting the backend server, access the website at http://localhost:3000/index.html.
-
-For Google Sign-In, ensure the authorized JavaScript origins in Google Console include http://localhost:3000.
+1. Navigate to the frontend directory:
+    ```
+    cd frontend
+    ```
+2. Install dependencies:
+    ```
+    npm install
+    ```
+3. Start the frontend server:
+    ```
+    npm start
+    ```
+    The frontend will run on port 3000, proxying API requests to the backend.
 
 ## API Documentation
 
