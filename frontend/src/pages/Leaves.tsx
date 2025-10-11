@@ -42,7 +42,7 @@ const Leaves: React.FC = () => {
 
   const fetchLeaves = async () => {
     try {
-      const response = await axios.get('https://hr-management-system-22.onrender.com/api/leaves');
+      const response = await axios.get('https://hr-management-system-24.onrender.com/api/leaves');
       setLeaves(response.data);
     } catch (error) {
       console.error('Error fetching leaves', error);
@@ -78,7 +78,7 @@ const Leaves: React.FC = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('https://hr-management-system-22.onrender.com/api/leaves', form);
+      await axios.post('https://hr-management-system-24.onrender.com/api/leaves', form);
       fetchLeaves();
     } catch (error) {
       console.error('Error adding leave', error);

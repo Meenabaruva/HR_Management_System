@@ -35,7 +35,7 @@ const EmployeeManagement: React.FC = () => {
 
   const fetchEmployees = async () => {
     try {
-      const response = await axios.get('https://hr-management-system-22.onrender.com/api/employees');
+      const response = await axios.get('https://hr-management-system-24.onrender.com/api/employees');
       setEmployees(response.data);
     } catch (error) {
       console.error('Error fetching employees', error);
@@ -58,7 +58,7 @@ const EmployeeManagement: React.FC = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('https://hr-management-system-22.onrender.com/api/employees', form);
+      await axios.post('https://hr-management-system-24.onrender.com/api/employees', form);
       setForm({ name: '', position: '', salary: '', hire_date: '', native_place: '', department: '', email: '' });
       fetchEmployees();
     } catch (error) {
@@ -74,7 +74,7 @@ const EmployeeManagement: React.FC = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`https://hr-management-system-22.onrender.com/api/employees/${id}`);
+      await axios.delete(`https://hr-management-system-24.onrender.com/api/employees/${id}`);
       fetchEmployees();
     } catch (error) {
       console.error('Error deleting employee', error);

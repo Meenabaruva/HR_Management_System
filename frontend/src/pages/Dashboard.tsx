@@ -15,10 +15,10 @@ const Dashboard: React.FC = () => {
   useEffect(() => {
     const fetchCounts = async () => {
       try {
-        const empRes = await axios.get('https://hr-management-system-22.onrender.com/');
-        const attRes = await axios.get('https://hr-management-system-22.onrender.com/api/attendance');
-        const leaveRes = await axios.get('https://hr-management-system-22.onrender.com/api/leaves');
-        const perfRes = await axios.get('https://hr-management-system-22.onrender.com/api/performance');
+        const empRes = await axios.get('https://hr-management-system-24.onrender.com/api/employees');
+        const attRes = await axios.get('https://hr-management-system-24.onrender.com/api/attendance');
+        const leaveRes = await axios.get('https://hr-management-system-24.onrender.com/api/leaves');
+        const perfRes = await axios.get('https://hr-management-system-24.onrender.com/api/performance');
         setCounts({
           employees: empRes.data.length,
           attendance: attRes.data.length,

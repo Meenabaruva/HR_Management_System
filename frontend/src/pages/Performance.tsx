@@ -40,7 +40,7 @@ const Performance: React.FC = () => {
 
   const fetchReviews = async () => {
     try {
-      const response = await axios.get('https://hr-management-system-22.onrender.com/api/performance');
+      const response = await axios.get('https://hr-management-system-24.onrender.com/api/performance');
       setReviews(response.data);
     } catch (error) {
       console.error('Error fetching performance reviews', error);
@@ -76,7 +76,7 @@ const Performance: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      await axios.post('https://hr-management-system-22.onrender.com/api/performance', form);
+      await axios.post('https://hr-management-system-24.onrender.com/api/performance', form);
       fetchReviews();
     } catch (error) {
       console.error('Error adding performance review', error);
