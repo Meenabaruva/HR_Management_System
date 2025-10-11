@@ -103,4 +103,89 @@ def home():
 # ✅ Your routes stay as they are
 # (no need to change anything below this line)
 
-# ... (keep the rest of your existing routes unchanged)
+@app.route('/api/employees', methods=['GET'])
+def get_employees():
+    try:
+        employees = Employee.query.all()
+        return jsonify([{'id': e.id, 'name': e.name, 'position': e.position, 'salary': e.salary, 'hire_date': str(e.hire_date), 'native_place': e.native_place, 'department': e.department, 'email': e.email} for e in employees])
+    except Exception as e:
+        return jsonify({'error': 'Failed to fetch employees', 'details': str(e)}), 500
+
+@app.route('/api/employees', methods=['POST'])
+def add_employee():
+    data = request.get_json()
+    try:
+        hire_date = datetime.strptime(data['hire_date'], '%Y-%m-%d').date()
+        new_emp = Employee(name=data['name'], position=data['position'], salary=data['salary'], hire_date=hire_date, native_place=data['native_place'], department=data['department'], email=data['email'])
+        db.session.add(new_emp)
+        db.session.commit()
+        return jsonify({'id': new_emp.id, 'name': new_emp.name, 'position': new_emp.position, 'salary': new_emp.salary, 'hire_date': str(new_emp.hire_date), 'native_place': new_emp.native_place, 'department': new_emp.department, 'email': new_emp.email})
+    except Exception as e:
+        return jsonify({'error': 'Failed to add employee', 'details': str(e)}), 500
+
+@app.route('/api/employees/<int:id>', methods=['DELETE'])
+def delete_employee(id):
+    try:
+        emp = Employee.query.get_or_404(id)
+        db.session.delete(emp)
+        db.session.commit()
+        return jsonify({'message': 'Deleted'})
+    except Exception as e:
+        return jsonify({'error': 'Failed to delete employee', 'details': str(e)}), 500
+
+@app.route('/api/attendance', methods=['GET'])
+def get_attendance():
+    try:
+        attendance = Attendance.query.all()
+        return jsonify([{'id': a.id, 'employee_id': a.employee_id, 'date': a.date, 'status': a.status} for a in attendance])
+    except Exception as e:
+        return jsonify({'error': 'Failed to fetch attendance', 'details': str(e)}), 500
+
+@app.route('/api/attendance', methods=['POST'])
+def add_attendance():
+    data = request.get_json()
+    try:
+        new_att = Attendance(employee_id=data['employeeId'], date=data['date'], status=data['status'])
+        db.session.add(new_att)
+        db.session.commit()
+        return jsonify({'id': new_att.id, 'employee_id': new_att.employee_id, 'date': new_att.date, 'status': new_att.status})
+    except Exception as e:
+        return jsonify({'error': 'Failed to add attendance', 'details': str(e)}), 500
+
+@app.route('/api/leaves', methods=['GET'])
+def get_leaves():
+    try:
+        leaves = Leave.query.all()
+        return jsonify([{'id': l.id, 'employee_id': l.employee_id, 'start_date': l.start_date, 'end_date': l.end_date, 'reason': l.reason, 'status': l.status} for l in leaves])
+    except Exception as e:
+        return jsonify({'error': 'Failed to fetch leaves', 'details': str(e)}), 500
+
+@app.route('/api/leaves', methods=['POST'])
+def add_leave():
+    data = request.get_json()
+    try:
+        new_leave = Leave(employee_id=data['employeeId'], start_date=data['startDate'], end_date=data['endDate'], reason=data['reason'], status=data.get('status', 'Pending'))
+        db.session.add(new_leave)
+        db.session.commit()
+        return jsonify({'id': new_leave.id, 'employee_id': new_leave.employee_id, 'start_date': new_leave.start_date, 'end_date': new_leave.end_date, 'reason': new_leave.reason, 'status': new_leave.status})
+    except Exception as e:
+        return jsonify({'error': 'Failed to add leave', 'details': str(e)}), 500
+
+@app.route('/api/performance', methods=['GET'])
+def get_performance():
+    try:
+        reviews = PerformanceReview.query.all()
+        return jsonify([{'id': r.id, 'employee_id': r.employee_id, 'rating': r.rating, 'comments': r.comments, 'review_date': r.review_date} for r in reviews])
+    except Exception as e:
+        return jsonify({'error': 'Failed to fetch performance', 'details': str(e)}), 500
+
+@app.route('/api/performance', methods=['POST'])
+def add_performance():
+    data = request.get_json()
+    try:
+        new_review = PerformanceReview(employee_id=data['employeeId'], rating=data['rating'], comments=data['comments'], review_date=data['reviewDate'])
+        db.session.add(new_review)
+        db.session.commit()
+        return jsonify({'id': new_review.id, 'employee_id': new_review.employee_id, 'rating': new_review.rating, 'comments': new_review.comments, 'review_date': new_review.review_date})
+    except Exception as e:
+        return jsonify({'error': 'Failed to add performance', 'details': str(e)}), 500
